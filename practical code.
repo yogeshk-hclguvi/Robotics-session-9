@@ -1,0 +1,21 @@
+int leftSensor = 4, centerSensor = 5, rightSensor = 6;
+int forwardLED = 8, leftLED = 9, rightLED = 10, stopLED = 11;
+
+void clearAllLEDs() {
+  digitalWrite(forwardLED, LOW); digitalWrite(leftLED, LOW);
+  digitalWrite(rightLED, LOW);   digitalWrite(stopLED, LOW);
+}
+
+void loop() {
+  int L = digitalRead(leftSensor);
+  int C = digitalRead(centerSensor);
+  int R = digitalRead(rightSensor);
+  clearAllLEDs();
+
+  if      (L==HIGH && C==HIGH && R==HIGH) { digitalWrite(forwardLED, HIGH); Serial.println("FORWARD"); }
+  else if (C==LOW  && L==HIGH && R==HIGH) { digitalWrite(stopLED, HIGH);    Serial.println("STOP"); }
+  else if (L==LOW  && C==HIGH)            { digitalWrite(rightLED, HIGH);   Serial.println("TURN RIGHT"); }
+  else if (R==LOW  && C==HIGH)            { digitalWrite(leftLED, HIGH);    Serial.println("TURN LEFT"); }
+  else                                    { digitalWrite(stopLED, HIGH);    Serial.println("STOP - Blocked"); }
+  delay(100);
+}
